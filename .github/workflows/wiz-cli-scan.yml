@@ -38,7 +38,7 @@ jobs:
             --name "iac-${{ github.repository }}-${{ github.run_id }}"
 
       - name: Build container image
-        run: docker build -t my-app:${{ github.sha }} .
+        run: docker build -t ${{ github.sha }} .
 
       - name: Wiz container image scan
         run: |
