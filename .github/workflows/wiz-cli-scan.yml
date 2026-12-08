@@ -29,7 +29,7 @@ jobs:
         run: |
           ./wizcli scan dir . \
             --name "dir-${{ github.repository }}-${{ github.run_id }}" \
-            --sarif-output-file results.sarif
+            --sarif-output-file results.sarif --policies "test_block,High Policies Alert"
 
       - name: Wiz IaC scan
         run: |
