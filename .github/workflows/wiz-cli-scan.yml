@@ -42,7 +42,7 @@ jobs:
 
       - name: Wiz container image scan
         run: |
-          ./wizcli scan container-image my-app:${{ github.sha }} \
+          ./wizcli scan container-image ${{ github.sha }} \
             --name "image-${{ github.repository }}-${{ github.run_id }}" \
             --policies "test_block,High Policies Alert"
 
