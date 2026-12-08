@@ -1,0 +1,30 @@
+name: Build insecure lab image
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "docker/**"
+      - ".github/workflows/build-image.yml"
+  pull_request:
+    paths:
+      - "docker/**"
+      - ".github/workflows/build-image.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Build intentionally vulnerable image
+        uses: docker/build-push-action@v6
+        with:
+          context: ./docker
+          push: false
+          tags: wiz-security-lab:insecure
